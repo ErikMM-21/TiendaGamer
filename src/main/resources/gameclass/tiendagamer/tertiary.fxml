@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="gameclass.tiendagamer.Controllers.TertiaryController"
+      prefWidth="900.0" prefHeight="600.0" spacing="20.0"
+      stylesheets="@tienda.css" styleClass="root">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <!-- ENCABEZADO -->
+    <HBox alignment="CENTER_LEFT">
+        <Label text="Nuevo Producto" styleClass="form-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="TIENDA GAMER" styleClass="store-title"/>
+    </HBox>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <VBox spacing="18.0" VBox.vgrow="ALWAYS" styleClass="main-container">
+        <Label text="INFORMACIÓN DEL PRODUCTO" styleClass="section-title"/>
+
+        <HBox spacing="30.0">
+            <!-- COLUMNA IZQUIERDA -->
+            <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                <Label text="Nombre" styleClass="field-label"/>
+                <TextField fx:id="txtnombre"/>
+
+                <Label text="Tipo" styleClass="field-label"/>
+                <MenuButton fx:id="txttipo" text="Seleccionar Tipo" maxWidth="Infinity">
+                    <items>
+                        <MenuItem text="Videojuego"/>
+                        <MenuItem text="Consola"/>
+                        <MenuItem text="Hardware"/>
+                    </items>
+                </MenuButton>
+
+                <Label text="Plataforma" styleClass="field-label"/>
+                <MenuButton fx:id="txtplataforma" text="Seleccionar Plataforma" maxWidth="Infinity">
+                    <items>
+                        <MenuItem text="Nintendo"/>
+                        <MenuItem text="PlayStation"/>
+                        <MenuItem text="Xbox"/>
+                        <MenuItem text="PC"/>
+                    </items>
+                </MenuButton>
+
+                <Label text="Precio" styleClass="field-label"/>
+                <TextField fx:id="txtprecio"/>
+            </VBox>
+
+            <!-- COLUMNA DERECHA -->
+            <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                <Label text="Garantía" styleClass="field-label"/>
+                <TextField fx:id="txtgarantia"/>
+
+                <Label text="Stock" styleClass="field-label"/>
+                <TextField fx:id="txtstock"/>
+
+                <Label text="Ruta de imagen" styleClass="field-label"/>
+                <TextField fx:id="txtri"/>
+
+                <Label text="Tags" styleClass="field-label"/>
+                <TextField fx:id="txttags"/>
+            </VBox>
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- BOTONES -->
+        <HBox alignment="CENTER_RIGHT" spacing="15.0">
+            <Button text="Agregar" onAction="#agregarProducto" styleClass="add-button"/>
+            <Button fx:id="btnAP" text="Regresar" onAction="#switchToPrimary" styleClass="back-button"/>
+        </HBox>
+    </VBox>
+</VBox>

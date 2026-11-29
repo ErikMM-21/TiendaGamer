@@ -1,8 +1,11 @@
 
 package gameclass.tiendagamer.Controllers;
 
+import gameclass.tiendagamer.App;
 import gameclass.tiendagamer.ConsultaDB.Productodb;
+import gameclass.tiendagamer.ConsultaDB.Usuariodb;
 import gameclass.tiendagamer.Modelo.Producto;
+import gameclass.tiendagamer.Modelo.Usuario;
 import gameclass.tiendagamer.Util.Sesion;
 import java.io.IOException;
 import java.net.URL;
@@ -37,6 +40,10 @@ public class CatalogoController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     Productodb dao=new Productodb();
+    Usuariodb user=new Usuariodb();
+    Usuario u = user.login("Erik", "1234");
+    Sesion.inicialsesion(u);
+    
     if(Sesion.getuser()==null){
         btncerrarS.setText("Inicia Sesion");
         btnnuevo.setDisable(true);
@@ -49,6 +56,16 @@ public class CatalogoController implements Initializable {
                 btnnuevo.setManaged(false);
                 btnnuevo.setVisible(false);
                 }
+    
+     btnnuevo.setOnAction(evento -> {
+            try {
+                App.setRoot("tertiary");
+            } catch (IOException ex) {
+                System.out.println("Error al abrir Nuevo Producto: " + ex.getMessage());
+            }
+        });
+    
+    
     txtbuscador.textProperty().addListener((obs,txtanterior,txtnuevo)->{
         String filtro=txtnuevo.trim();
             if(filtro.isEmpty()||filtro.length()<3){
@@ -64,9 +81,7 @@ public class CatalogoController implements Initializable {
         txtbuscador.clear();
         });
     }
-
-
-
+    
     private void actualizarlista(ArrayList<Producto> lista){
        tarjetas.getChildren().clear();
        for(Producto e:lista){

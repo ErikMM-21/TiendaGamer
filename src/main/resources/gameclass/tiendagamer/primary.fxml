@@ -14,7 +14,10 @@
       <TextField fx:id="txtcontra" />
       <Button fx:id="buscar" text="buscar" />
       <TextArea fx:id="txt1" />
+      
       <Button fx:id="primaryButton" text="Switch to Secondary View" onAction="#switchToSecondary"/>
+      <Button fx:id="btnAP" text="Agregar Producto" onAction="#switchToTertiary" />
+      
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

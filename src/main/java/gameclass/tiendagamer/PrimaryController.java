@@ -26,6 +26,10 @@ public class PrimaryController implements Initializable{
     private void switchToSecondary() throws IOException {
         App.setRoot("secondary");
     }
+    @FXML
+    private void switchToTertiary() throws IOException {
+        App.setRoot("tertiary");
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {

@@ -1,0 +1,83 @@
+.root {
+    -fx-background-color: #000000;
+    -fx-font-family: "Segoe UI";
+}
+
+.main-container {
+    -fx-background-color: #0d0d12;
+    -fx-background-radius: 12px;
+    -fx-border-color: #49305c;
+    -fx-border-radius: 12px;
+    -fx-padding: 25px;
+}
+
+.form-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.store-title, .section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b45aff;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e8e1ed;
+}
+
+.text-field, .menu-button {
+    -fx-background-color: #16161d;
+    -fx-border-color: #3a3342;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: white;
+    -fx-padding: 9px;
+}
+
+.text-field:focused, .menu-button:hover {
+    -fx-border-color: #b45aff;
+}
+
+.menu-button > .label, .menu-item .label {
+    -fx-text-fill: white;
+}
+
+.context-menu {
+    -fx-background-color: #16161d;
+    -fx-border-color: #8750b0;
+}
+
+.menu-item:focused {
+    -fx-background-color: #593475;
+}
+
+.add-button {
+    -fx-background-color: #873de5;
+    -fx-background-radius: 7px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 25px;
+    -fx-cursor: hand;
+}
+
+.add-button:hover {
+    -fx-background-color: #a855f7;
+}
+
+.back-button {
+    -fx-background-color: #16161d;
+    -fx-border-color: #79539b;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-text-fill: white;
+    -fx-padding: 10px 22px;
+    -fx-cursor: hand;
+}
+
+.back-button:hover {
+    -fx-background-color: #2b1d36;
+}
