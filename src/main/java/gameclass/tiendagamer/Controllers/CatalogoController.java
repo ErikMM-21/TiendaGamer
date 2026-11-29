@@ -40,9 +40,11 @@ public class CatalogoController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     Productodb dao=new Productodb();
+
     Usuariodb user=new Usuariodb();
     Usuario u = user.login("Erik", "1234");
     Sesion.inicialsesion(u);
+
     
     if(Sesion.getuser()==null){
         btncerrarS.setText("Inicia Sesion");
