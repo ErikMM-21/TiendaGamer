@@ -14,7 +14,7 @@ public class Carrito {
     
     
     public static boolean agregarprod(Producto p){
-        if(p.getStock()>=0)return false;
+        if(p.getStock()<=0)return false;
         for(ItemCarrito e:items){
             if(e.getProducto().getProducto_id()==p.getProducto_id()){
                 if((e.getCantidad()+1)<=p.getStock()){
@@ -23,12 +23,11 @@ public class Carrito {
                     }else{
                         return false;
                         }
-                }else{
-                ItemCarrito n=new ItemCarrito(p,1);
-                return true;
                 }
             }
-        return false;
+                ItemCarrito n=new ItemCarrito(p,1);
+                items.add(n);
+                return true;
         }
     
     public static ArrayList<ItemCarrito> listaCarrito(){
@@ -53,5 +52,12 @@ public class Carrito {
     }
     public static void eliminarC(ItemCarrito i){
     items.remove(i);
+    }
+    public static void restarUno(ItemCarrito i){
+        if(i.getCantidad()<=1){
+            items.remove(i);
+            }else{
+            i.setCantidad(i.getCantidad()-1);
+        }
     }
 }

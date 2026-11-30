@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="720.0" prefHeight="540.0" prefWidth="760.0" styleClass="root-pane" stylesheets="@Catalogo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameclass.tiendagamer.Controllers.CarritoController">
+   <padding>
+      <Insets bottom="20.0" left="24.0" right="24.0" top="20.0" />
+   </padding>
+   <top>
+      <HBox alignment="CENTER_LEFT" styleClass="cart-header" BorderPane.alignment="CENTER_LEFT">
+         <children>
+            <Label styleClass="cart-title" text="Tu carrito de compras: " />
+         </children>
+         <padding>
+            <Insets bottom="14.0" />
+         </padding>
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="cart-scroll" BorderPane.alignment="CENTER">
+         <content>
+            <VBox fx:id="itembox" spacing="12.0" styleClass="cart-items-box">
+               <padding>
+                  <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="cart-footer" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="cart-total-label" text="TOTAL A PAGAR:" />
+            <Label fx:id="lblTotal" styleClass="cart-total-amount" text="0.00" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnvaciar" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-danger-ghost" text="Vaciar cariito" />
+            <Button fx:id="btnCerrar" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-secondary" text="Regresar" />
+            <Button fx:id="btnpedido" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-primary" text="Hacer pedido" />
+         </children>
+         <BorderPane.margin>
+            <Insets top="16.0" />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
+         </padding>
+      </HBox>
+   </bottom>
+</BorderPane>

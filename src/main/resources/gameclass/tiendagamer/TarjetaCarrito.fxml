@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" minHeight="84.0" prefHeight="84.0" prefWidth="660.0" spacing="14.0" styleClass="cart-item-card" stylesheets="@Catalogo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameclass.tiendagamer.Controllers.TarjetaCarritoController">
+   <padding>
+      <Insets bottom="10.0" left="14.0" right="14.0" top="10.0" />
+   </padding>
+   <children>
+      <StackPane minHeight="62.0" minWidth="62.0" prefHeight="62.0" prefWidth="62.0" styleClass="cart-item-image-box">
+         <children>
+            <ImageView fx:id="imgPcarrito" fitHeight="54.0" fitWidth="54.0" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </StackPane>
+      <VBox alignment="CENTER_LEFT" spacing="4.0" HBox.hgrow="ALWAYS">
+         <children>
+            <Label fx:id="lbltitulo" maxWidth="1.7976931348623157E308" styleClass="cart-item-title" text="Titulo" />
+            <Label fx:id="lblprecio" maxWidth="1.7976931348623157E308" styleClass="cart-item-price" text="Precio" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER" spacing="6.0" styleClass="qty-box">
+         <padding>
+            <Insets bottom="4.0" left="6.0" right="6.0" top="4.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnmenos" minHeight="28.0" minWidth="28.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="28.0" styleClass="btn-qty" text="-" />
+            <Label fx:id="lblcant" alignment="CENTER" contentDisplay="CENTER" minWidth="32.0" prefWidth="32.0" styleClass="cart-item-qty" text="0" />
+            <Button fx:id="btnmas" minHeight="28.0" minWidth="28.0" mnemonicParsing="false" prefHeight="28.0" prefWidth="28.0" styleClass="btn-qty" text="+" />
+         </children>
+      </HBox>
+      <Label fx:id="lblsubtotal" alignment="CENTER_RIGHT" minWidth="90.0" prefWidth="95.0" styleClass="cart-item-subtotal" text="Subtotal: 0.00" />
+      <Button fx:id="btndelete" minHeight="32.0" minWidth="32.0" mnemonicParsing="false" prefHeight="32.0" prefWidth="32.0" styleClass="btn-item-delete" text="X" />
+   </children>
+</HBox>

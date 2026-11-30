@@ -2,6 +2,7 @@
 package gameclass.tiendagamer.Controllers;
 
 import gameclass.tiendagamer.Modelo.Producto;
+import gameclass.tiendagamer.Util.Carrito;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -55,6 +56,10 @@ public class TarjetaProductoController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
         agregarcarrito.setText(carrito);
+        agregarcarrito.setOnAction(evento->{
+        Carrito.agregarprod(Productoactual);
+        System.out.print(""+Carrito.carTotal());
+        });
         
     }
 

@@ -5,6 +5,7 @@
 package gameclass.tiendagamer.Controllers;
 
 import gameclass.tiendagamer.Modelo.Producto;
+import gameclass.tiendagamer.Util.Carrito;
 import java.io.InputStream;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -36,6 +37,10 @@ public class DetalleProductoController implements Initializable {
             Stage detalle=(Stage)btncerrar.getScene().getWindow();
             detalle.close();
             });
+        btnagregar.setOnAction(evento->{
+        Carrito.agregarprod(ProductoDetalle);
+        System.out.print(""+Carrito.carTotal());
+        });
     } 
     
     public void setProducto(Producto p){

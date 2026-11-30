@@ -8,41 +8,30 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.Region?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameclass.tiendagamer.Controllers.CatalogoController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="600.0" minWidth="900.0" prefHeight="650.0" prefWidth="1024.0" styleClass="root-pane" stylesheets="@Catalogo.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameclass.tiendagamer.Controllers.CatalogoController">
    <top>
-      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER_LEFT" prefHeight="76.0" spacing="12.0" styleClass="top-bar" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="lblbuscador" prefHeight="49.0" prefWidth="113.0" text="Busca en la tienda: " />
-            <TextField fx:id="txtbuscador" prefHeight="43.0" prefWidth="295.0" />
-            <Button fx:id="btnlimpiar" mnemonicParsing="false" prefHeight="35.0" prefWidth="141.0" text="Limpiar">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnnuevo" mnemonicParsing="false" prefHeight="35.0" prefWidth="141.0" text="Nuevo producto">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Button>
-            <Button fx:id="btncerrarS" mnemonicParsing="false" prefHeight="35.0" prefWidth="141.0" text="Cerrar Sesion">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Button>
+            <Label fx:id="lblbuscador" styleClass="search-label" text="Busca en la tienda: " />
+            <TextField fx:id="txtbuscador" maxWidth="380.0" prefHeight="40.0" prefWidth="320.0" styleClass="search-field" HBox.hgrow="ALWAYS" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnlimpiar" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-primary" text="Limpiar" />
+            <Button fx:id="btnnuevo" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-secondary" text="Nuevo producto" />
+            <Button fx:id="btncerrarS" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-ghost" text="Cerrar Sesion" />
          </children>
          <padding>
-            <Insets left="20.0" />
+            <Insets left="24.0" right="24.0" />
          </padding>
       </HBox>
    </top>
    <center>
-      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="catalog-scroll" BorderPane.alignment="CENTER">
          <content>
-            <FlowPane fx:id="tarjetas" hgap="15.0" prefHeight="200.0" prefWidth="200.0" vgap="15.0">
+            <FlowPane fx:id="tarjetas" hgap="20.0" prefHeight="200.0" prefWidth="200.0" styleClass="cards-container" vgap="20.0">
                <padding>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                  <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
                </padding>
             </FlowPane>
          </content>

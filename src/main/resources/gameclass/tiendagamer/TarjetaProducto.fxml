@@ -6,54 +6,38 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#abrirDetalle" prefHeight="300.0" prefWidth="188.0" spacing="8.0" style="-fx-border-color: #cccccc; -fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-radius: 8;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameclass.tiendagamer.Controllers.TarjetaProductoController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#abrirDetalle" prefHeight="330.0" prefWidth="212.0" spacing="10.0" styleClass="product-card" stylesheets="@tienda.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gameclass.tiendagamer.Controllers.TarjetaProductoController">
    <padding>
-      <Insets top="10.0" />
+      <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
    </padding>
    <children>
-      <ImageView fx:id="image_product" fitHeight="160.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="lblNombre" contentDisplay="CENTER" prefHeight="19.0" prefWidth="139.0" text="Titulo">
-         <font>
-            <Font size="13.0" />
-         </font>
-      </Label>
-      <HBox prefHeight="100.0" prefWidth="200.0">
+      <StackPane prefHeight="165.0" prefWidth="188.0" styleClass="product-image-box">
          <children>
-            <VBox prefHeight="95.0" prefWidth="258.0" spacing="7.0">
+            <ImageView fx:id="image_product" fitHeight="152.0" fitWidth="176.0" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </StackPane>
+      <VBox spacing="4.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="lblNombre" maxWidth="1.7976931348623157E308" styleClass="product-title" text="Titulo" />
+            <Label fx:id="lblPlataforma" maxWidth="1.7976931348623157E308" styleClass="product-platform" text="Plataforma" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Label fx:id="lblPrecio" maxWidth="1.7976931348623157E308" styleClass="product-price" text="Precio" />
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
                <children>
-                  <Label fx:id="lblPlataforma" prefHeight="24.0" prefWidth="188.0" text="Plataforma">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="lblPrecio" prefHeight="24.0" prefWidth="192.0" text="Precio">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Label>
-                  <HBox prefHeight="32.0" prefWidth="154.0">
-                     <children>
-                        <Label fx:id="lblStock" prefHeight="24.0" prefWidth="75.0" text="Stock">
-                           <font>
-                              <Font size="14.0" />
-                           </font>
-                        </Label>
-                        <Button fx:id="agregarcarrito" contentDisplay="RIGHT" mnemonicParsing="false" text="Agregar al carrito" />
-                     </children>
-                  </HBox>
+                  <Label fx:id="lblStock" styleClass="product-stock" text="Stock" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="agregarcarrito" contentDisplay="RIGHT" minWidth="38.0" mnemonicParsing="false" prefHeight="34.0" styleClass="btn-card-cart" text="Agregar al carrito" />
                </children>
                <padding>
-                  <Insets left="10.0" top="5.0" />
+                  <Insets top="4.0" />
                </padding>
-               <HBox.margin>
-                  <Insets />
-               </HBox.margin>
-            </VBox>
+            </HBox>
          </children>
-      </HBox>
+      </VBox>
    </children>
    <cursor>
       <Cursor fx:constant="HAND" />

@@ -1,0 +1,426 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 29 nov 2026, 6:19:45 p.m.
+    Author     : marti
+*/
+/* Fondo general de la aplicación */
+.root-pane {
+    -fx-background-color: #0f172a;
+    -fx-font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* Barra superior de navegación */
+.top-bar {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 10, 0, 0, 3);
+}
+
+.search-label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Campo de búsqueda */
+.search-field {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 13.5px;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 0 14px 0 14px;
+}
+
+.search-field:focused {
+    -fx-border-color: #6366f1;
+    -fx-effect: dropshadow(three-pass-box, rgba(99, 102, 241, 0.35), 8, 0, 0, 0);
+}
+
+/* Botón Principal */
+.btn-primary {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 18px 0 18px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #4f46e5;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #4338ca;
+}
+
+/* Botón Secundario */
+.btn-secondary {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 16px 0 16px;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #475569;
+}
+
+/* Botón Discreto */
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 16px 0 16px;
+    -fx-cursor: hand;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: rgba(239, 68, 68, 0.15);
+    -fx-border-color: #ef4444;
+    -fx-text-fill: #fca5a5;
+}
+
+/* Contenedor del ScrollPane y tarjetas */
+.catalog-scroll {
+    -fx-background-color: #0f172a;
+    -fx-background: #0f172a;
+    -fx-border-color: transparent;
+}
+
+.catalog-scroll > .viewport {
+    -fx-background-color: #0f172a;
+}
+
+.cards-container {
+    -fx-background-color: #0f172a;
+}
+
+/* Barra de desplazamiento (Scrollbar) */
+.scroll-bar:vertical {
+    -fx-background-color: #0f172a;
+    -fx-pref-width: 10px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #334155;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #475569;
+}
+
+.scroll-bar:vertical .increment-button,
+.scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Tarjeta individual de producto */
+.product-card {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12px;
+    -fx-border-color: #475569;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 10, 0, 0, 4);
+}
+
+.product-card:hover {
+    -fx-background-color: #26354d;
+    -fx-border-color: #6366f1;
+    -fx-effect: dropshadow(three-pass-box, rgba(99, 102, 241, 0.35), 14, 0, 0, 6);
+}
+
+/* Contenedor de la imagen del producto */
+.product-image-box {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 6px;
+}
+
+/* Textos de la tarjeta */
+.product-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 14.5px;
+    -fx-font-weight: bold;
+}
+
+.product-platform {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.product-price {
+    -fx-text-fill: #34d399;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.product-stock {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+}
+
+/* Botón del carrito dentro de la tarjeta */
+.btn-card-cart {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 10px 0 10px;
+    -fx-cursor: hand;
+}
+
+.btn-card-cart:hover {
+    -fx-background-color: #ffffff;
+}
+
+.btn-card-cart:pressed {
+    -fx-background-color: #cbd5e1;
+}
+
+/* Encabezado de la ventana del carrito */
+.cart-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Contenedor de lista de productos en el carrito */
+.cart-scroll {
+    -fx-background-color: #1e293b;
+    -fx-background: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-border-width: 1.5px;
+}
+
+.cart-scroll > .viewport {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 11px;
+}
+
+.cart-items-box {
+    -fx-background-color: #1e293b;
+}
+
+/* Barra inferior del carrito (Total y acciones) */
+.cart-footer {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1.5px;
+}
+
+.cart-total-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.cart-total-amount {
+    -fx-text-fill: #34d399;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Botón de acción destructiva discreta (Vaciar carrito) */
+.btn-danger-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: bold;
+    -fx-border-color: #7f1d1d;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 0 16px 0 16px;
+    -fx-cursor: hand;
+}
+
+.btn-danger-ghost:hover {
+    -fx-background-color: rgba(239, 68, 68, 0.18);
+    -fx-border-color: #ef4444;
+    -fx-text-fill: #ffffff;
+}
+
+/* Marco de la portada en Detalle de Producto */
+.detail-image-box {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1.5px;
+    -fx-padding: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.35), 10, 0, 0, 4);
+}
+
+/* Panel derecho de información en Detalle de Producto */
+.detail-info-card {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1.5px;
+}
+
+.detail-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.detail-badge {
+    -fx-background-color: rgba(99, 102, 241, 0.2);
+    -fx-text-fill: #a5b4fc;
+    -fx-border-color: #6366f1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 10px 4px 10px;
+}
+
+.detail-platform {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #cbd5e1;
+    -fx-border-color: #334155;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 12px;
+    -fx-padding: 4px 10px 4px 10px;
+}
+
+.detail-price {
+    -fx-text-fill: #34d399;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 0 0 0;
+}
+
+.detail-stock {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13.5px;
+}
+
+.detail-tags {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12.5px;
+}
+/* Fila de producto dentro del carrito */
+.cart-item-card {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 10px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1.5px;
+}
+
+.cart-item-card:hover {
+    -fx-border-color: #475569;
+    -fx-background-color: #131c31;
+}
+
+/* Miniatura de imagen en el carrito */
+.cart-item-image-box {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 3px;
+}
+
+/* Textos de la fila del carrito */
+.cart-item-title {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 14.5px;
+    -fx-font-weight: bold;
+}
+
+.cart-item-price {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12.5px;
+}
+
+/* Control agrupado de cantidad (- 1 +) */
+.qty-box {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+.btn-qty {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.btn-qty:hover {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-qty:pressed {
+    -fx-background-color: #4f46e5;
+}
+
+.cart-item-qty {
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Subtotal de la fila */
+.cart-item-subtotal {
+    -fx-text-fill: #34d399;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* Botón eliminar fila (X) */
+.btn-item-delete {
+    -fx-background-color: rgba(239, 68, 68, 0.12);
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-border-color: #7f1d1d;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.btn-item-delete:hover {
+    -fx-background-color: #ef4444;
+    -fx-border-color: #ef4444;
+    -fx-text-fill: #ffffff;
+}

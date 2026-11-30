@@ -16,11 +16,15 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 /**
  * FXML Controller class
@@ -33,6 +37,7 @@ public class CatalogoController implements Initializable {
     @FXML TextField txtbuscador;
     @FXML Button btnlimpiar,btnnuevo,btncerrarS;
     @FXML FlowPane tarjetas;
+    private String carrito = new String(Character.toChars(0x1F6D2));
 
     
     
@@ -79,8 +84,25 @@ public class CatalogoController implements Initializable {
         });
     
     actualizarlista(dao.allprod());
+    btnlimpiar.setText("Carrito "+carrito);
     btnlimpiar.setOnAction(evento->{
-        txtbuscador.clear();
+        
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/gameclass/tiendagamer/Carrito.fxml"));
+                    Parent root = loader.load();
+
+                    // Crea la ventana emergente para mostrar Carrito.fxml
+                    Stage ventanaCarrito = new Stage();
+                    ventanaCarrito.setTitle("Tu Carrito de Compras");
+                    ventanaCarrito.setScene(new Scene(root));
+                    ventanaCarrito.setResizable(false);
+                    ventanaCarrito.initModality(Modality.APPLICATION_MODAL);
+                    ventanaCarrito.showAndWait();
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+        
         });
     }
     
