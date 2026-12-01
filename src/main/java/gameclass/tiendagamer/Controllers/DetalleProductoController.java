@@ -39,7 +39,9 @@ public class DetalleProductoController implements Initializable {
             });
         btnagregar.setOnAction(evento->{
         Carrito.agregarprod(ProductoDetalle);
-        System.out.print(""+Carrito.carTotal());
+        Stage detalle=(Stage)btncerrar.getScene().getWindow();
+            detalle.close();
+        
         });
     } 
     
