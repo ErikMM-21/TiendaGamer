@@ -40,12 +40,23 @@ public class TertiaryController {
 
     @FXML
     private TextField txttags;
+    
+    static Producto selecproducto=null;
 
     // Acceso a la base de datos
     private final Productodb dao = new Productodb();
 
     @FXML
     public void initialize() {
+        
+        if(selecproducto!=null){
+        txtnombre.setText(selecproducto.getNombre());
+        txtgarantia.setText(selecproducto.getGarantia());
+        txtprecio.setText(""+selecproducto.getPrecio());
+        txtstock.setText(""+selecproducto.getStock());
+        txttags.setText(selecproducto.getTags());
+        }
+        
         for (MenuItem item : txttipo.getItems()) {
             item.setOnAction(event -> txttipo.setText(item.getText()));
         }
@@ -105,8 +116,11 @@ public class TertiaryController {
             );
 
             // Guardar en SQLite
+            if(selecproducto!=null){
+            
+            dao.editproducto(selecproducto);
+            }else{
             boolean resultado = dao.nuevoproducto(p);
-
             if (resultado) {
                 mostrarMensaje("Producto agregado",
                         "El producto se guardó correctamente.",
@@ -117,12 +131,16 @@ public class TertiaryController {
                         "No se pudo guardar el producto.",
                         Alert.AlertType.ERROR);
             }
+            }
+
+            
 
         } catch (NumberFormatException e) {
             mostrarMensaje("Error de formato",
                     "El precio debe ser decimal y el stock un número entero.",
                     Alert.AlertType.WARNING);
         }
+        selecproducto=null;
     }
 
     private void mostrarMensaje(String titulo, String mensaje, Alert.AlertType tipo) {

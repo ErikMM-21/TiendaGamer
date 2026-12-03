@@ -95,4 +95,25 @@ public class Productodb {
         }
     }
     
+    public boolean editproducto(Producto p){
+        String upd="UPDATE Productos SET  Nombre = ?, Tipo = ?, Plataforma = ?, Precio = ?, Garantia = ?,"
+                + " Stock =?, ruta_imagen = ?, tags =? WHERE Producto_id = ?";
+        try(Connection conn=Conexiondb.conectar();
+            PreparedStatement ps=conn.prepareStatement(upd);){
+            ps.setString(1, p.getNombre());
+            ps.setString(2, p.getTipo());
+            ps.setString(3, p.getPlataforma());
+            ps.setDouble(4, p.getPrecio());
+            ps.setString(5, p.getGarantia());
+            ps.setInt(6, p.getStock());
+            ps.setString(7, p.getRuta_imagen());
+            ps.setString(8, p.getTags());
+            ps.setInt(9, p.getProducto_id());
+            return ps.executeUpdate()>0;
+        }catch(SQLException e){
+        System.out.println(e.getMessage());
+        return false;
+        }
+    }
+    
 }

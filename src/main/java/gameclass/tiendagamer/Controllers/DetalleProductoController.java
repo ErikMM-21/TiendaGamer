@@ -4,8 +4,10 @@
  */
 package gameclass.tiendagamer.Controllers;
 
+import gameclass.tiendagamer.App;
 import gameclass.tiendagamer.Modelo.Producto;
 import gameclass.tiendagamer.Util.Carrito;
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -24,7 +26,7 @@ import javafx.stage.Stage;
  */
 public class DetalleProductoController implements Initializable {
     @FXML Label lblNombre,lbltipo,lblPlataforma,lblPrecio,lblStock,lbltags;
-    @FXML Button btnagregar,btncerrar;
+    @FXML Button btnagregar,btncerrar,editbtn;
     @FXML ImageView Imagendetalle;
     
     private Producto ProductoDetalle;
@@ -33,6 +35,14 @@ public class DetalleProductoController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+        editbtn.setOnAction(evento->{
+            try {
+                TertiaryController.selecproducto=ProductoDetalle;
+                App.setRoot("tertiary");
+            } catch (IOException ex) {
+                System.getLogger(DetalleProductoController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+            }
+        });
         btncerrar.setOnAction(evento->{
             Stage detalle=(Stage)btncerrar.getScene().getWindow();
             detalle.close();

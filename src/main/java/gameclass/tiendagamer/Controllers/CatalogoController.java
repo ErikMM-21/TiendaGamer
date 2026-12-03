@@ -44,11 +44,21 @@ public class CatalogoController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
+    lblbuscador.setText("Bienvenido: "+Sesion.getuser().getUsername());
     Productodb dao=new Productodb();
-
-    Usuariodb user=new Usuariodb();
+    
+    /*Usuariodb user=new Usuariodb();
     Usuario u = user.login("Erik", "1234");
-    Sesion.inicialsesion(u);
+    Sesion.inicialsesion(u);*/
+    
+    btncerrarS.setOnAction(evento->{
+    Sesion.cerrarsesion();
+        try {
+            App.setRoot("primary");
+        } catch (IOException ex) {
+            System.getLogger(CatalogoController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    });
 
     
     if(Sesion.getuser()==null){

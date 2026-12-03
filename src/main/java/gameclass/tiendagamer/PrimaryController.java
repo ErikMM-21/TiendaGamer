@@ -13,13 +13,14 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
 public class PrimaryController implements Initializable{
     
     @FXML Button buscar;
-    @FXML TextArea txt1;
+    @FXML Label txt1;
     @FXML TextField txtuser,txtcontra;
     
     @FXML
@@ -33,34 +34,27 @@ public class PrimaryController implements Initializable{
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-    /*buscar.setOnAction(evento->{
+    buscar.setOnAction(evento->{
         String us=txtuser.getText();
         String contra=txtcontra.getText();
         Usuariodb dao=new Usuariodb();
         Usuario u= dao.login(us, contra);
-        txt1.clear();
+        txt1.setText("");
         if(u !=null){
             Sesion.inicialsesion(u);
-            txt1.appendText("Sesion iniciada="+u.getUsername());
-            txt1.appendText("\nRol detectado: "+u.getRol());
-            txt1.appendText("\nPermiso de inventario?: "+ u.permisoinventario());
+            txt1.setText("Sesion iniciada="+u.getUsername());
             }else{
-            txt1.appendText("Error Usuario o contrasenia incorrecto");
-            txt1.appendText("\ncontra: "+ Seguridad.MD5(contra));
-            txt1.appendText("\nname: "+us);
-            txt1.appendText("\nRuta db: "+ new java.io.File("Tienda.db").getAbsolutePath());
-            txt1.appendText("\nRuta db: "+ new java.io.File("Tienda.db").exists());
-            try(java.sql.Connection c=gameclass.tiendagamer.Util.Conexiondb.conectar();
-                    java.sql.ResultSet r= c.createStatement().executeQuery("SELECT * FROM Usuarios")){
-                    while(r.next()){
-                    txt1.appendText("\nDB fila-> ["+r.getString("username")+"]|["+r.getString("password")+"]|["+r.getString("rol")+"]");
-                    }
-            }catch(Exception ex){
-            txt1.appendText("\nException: "+ ex.getMessage());
+            txt1.setText("Error Usuario o contrasenia incorrecto");
             }
-            }
-        });*/
-    buscar.setOnAction(evento->{
+        
+        try {
+            App.setRoot("Catalogo");
+        } catch (IOException ex) {
+            System.getLogger(PrimaryController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    
+        });
+    /*buscar.setOnAction(evento->{
         txt1.clear();
         //Producto h=new Producto("Holow Knight","Videojuego","PlayStation",200.99,"1 Mes",10,"caballerito.jpg","Caballero noche ps5 aventura metroid espada");
         String busqueda=txtuser.getText();
@@ -79,6 +73,6 @@ public class PrimaryController implements Initializable{
                 txt1.appendText("tags: "+e.getTags()+"\n\n");
                 }
             }
-        });
+        });*/
     }
 }

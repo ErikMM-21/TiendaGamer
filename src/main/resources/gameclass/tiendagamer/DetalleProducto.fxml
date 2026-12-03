@@ -48,6 +48,7 @@
       <HBox alignment="CENTER_RIGHT" spacing="12.0" BorderPane.alignment="CENTER_RIGHT">
          <children>
             <Button fx:id="btncerrar" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-secondary" text="Cerrar" />
+            <Button fx:id="editbtn" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-primary" text="Editar" />
             <Button fx:id="btnagregar" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-primary" text="Agregar al carrito" />
          </children>
          <BorderPane.margin>
