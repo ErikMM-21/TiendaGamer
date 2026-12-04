@@ -41,4 +41,19 @@ public class Usuariodb {
         }
         return null;
     }
+    public boolean registrar(String usuario,String contrasenia_simple){
+        String contra=Seguridad.MD5(contrasenia_simple);
+        String qr="INSERT INTO Usuarios (username, password, rol) VALUES (?, ?, 'Cliente')";
+        try(Connection conexion=Conexiondb.conectar();
+            PreparedStatement consulta=conexion.prepareStatement(qr);
+                ){
+        consulta.setString(1, usuario);
+        consulta.setString(2, contra);
+        consulta.executeUpdate();
+        return true;
+        }catch(SQLException e){
+            System.err.println(e.getMessage());
+            return false;
+        }
+    }
 }

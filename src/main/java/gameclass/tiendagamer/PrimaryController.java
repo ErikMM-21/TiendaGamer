@@ -19,7 +19,7 @@ import javafx.scene.control.TextField;
 
 public class PrimaryController implements Initializable{
     
-    @FXML Button buscar;
+    @FXML Button btniniciar,btncrearcuenta;
     @FXML Label txt1;
     @FXML TextField txtuser,txtcontra;
     
@@ -34,7 +34,7 @@ public class PrimaryController implements Initializable{
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-    buscar.setOnAction(evento->{
+    btniniciar.setOnAction(evento->{
         String us=txtuser.getText();
         String contra=txtcontra.getText();
         Usuariodb dao=new Usuariodb();
@@ -74,5 +74,13 @@ public class PrimaryController implements Initializable{
                 }
             }
         });*/
+    
+    btncrearcuenta.setOnAction(evento->{
+        try {
+            App.setRoot("Registro");
+        } catch (IOException ex) {
+            System.getLogger(PrimaryController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        }
+    });
     }
 }
