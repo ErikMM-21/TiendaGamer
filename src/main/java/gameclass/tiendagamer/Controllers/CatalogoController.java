@@ -92,8 +92,6 @@ public class CatalogoController implements Initializable {
                 actualizarlista(dao.busquedafiltros(filtro));
                 }
         });
-    
-    actualizarlista(dao.allprod());
     btnlimpiar.setText("Carrito "+carrito);
     btnlimpiar.setOnAction(evento->{
         
@@ -108,15 +106,17 @@ public class CatalogoController implements Initializable {
                     ventanaCarrito.setResizable(false);
                     ventanaCarrito.initModality(Modality.APPLICATION_MODAL);
                     ventanaCarrito.showAndWait();
+                    actualizarlista(dao.allprod());
 
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
         
         });
+        actualizarlista(dao.allprod());
     }
     
-    private void actualizarlista(ArrayList<Producto> lista){
+    public void actualizarlista(ArrayList<Producto> lista){
        tarjetas.getChildren().clear();
        for(Producto e:lista){
            try{
@@ -126,7 +126,7 @@ public class CatalogoController implements Initializable {
                Controller.setdata(e);
                tarjetas.getChildren().add(vtarjeta);
                 }catch(IOException z){
-               System.out.println("error tarjetas: "+ z.getMessage());
+               z.printStackTrace();
            }
         }
     }    

@@ -36,12 +36,14 @@ public class DetalleProductoController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
         editbtn.setOnAction(evento->{
+            TertiaryController.selecproducto=ProductoDetalle;
             try {
-                TertiaryController.selecproducto=ProductoDetalle;
                 App.setRoot("tertiary");
             } catch (IOException ex) {
                 System.getLogger(DetalleProductoController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
             }
+            Stage detalle=(Stage)btncerrar.getScene().getWindow();
+            detalle.close();
         });
         btncerrar.setOnAction(evento->{
             Stage detalle=(Stage)btncerrar.getScene().getWindow();

@@ -183,7 +183,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/CascadeStyleSheet.css to ed
 
 /* Botón del carrito dentro de la tarjeta */
 .btn-card-cart {
-    -fx-background-color: #e2e8f0;
+    -fx-background-color: #e6a7ff;
     -fx-text-fill: #0f172a;
     -fx-font-size: 12px;
     -fx-font-weight: bold;

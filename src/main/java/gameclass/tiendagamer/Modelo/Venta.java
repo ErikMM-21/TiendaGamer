@@ -1,7 +1,10 @@
 
 package gameclass.tiendagamer.Modelo;
+import gameclass.tiendagamer.ConsultaDB.Productodb;
+import gameclass.tiendagamer.ConsultaDB.Ventadb;
 import gameclass.tiendagamer.Util.Carrito;
 import gameclass.tiendagamer.Util.GeneradorFactura;
+import gameclass.tiendagamer.Util.Sesion;
 import java.awt.Desktop;
 import java.io.File;
 import java.time.LocalDateTime;
@@ -16,72 +19,99 @@ public class Venta {
     private LocalDateTime fecha;
     private ArrayList<ItemCarrito> productos;
     private double total;
+    private Productodb dao=new Productodb();
+    private Ventadb vao=new Ventadb();
 
     public Venta() {
     }
 
     public boolean hacerPedido() {
 
-        // Comprobar carrito vacío
-        if (Carrito.listaCarrito().isEmpty()) {
-            mostrarAlerta(
-                Alert.AlertType.WARNING,
-                "Carrito vacío",
-                "Agrega productos antes de realizar el pedido."
-            );
-            return false;
+    // 1. Comprobar carrito vacío y sesión activa
+    if (Carrito.listaCarrito().isEmpty()) {
+        mostrarAlerta(
+            Alert.AlertType.WARNING,
+            "Carrito vacío",
+            "Agrega productos antes de realizar el pedido."
+        );
+        return false;
+    }
+
+    if (Sesion.getuser() == null) {
+        mostrarAlerta(
+            Alert.AlertType.WARNING,
+            "Sesión no iniciada",
+            "Debes iniciar sesión para completar la compra."
+        );
+        return false;
+    }
+
+    try {
+        // 2. Validar stock de TODOS los productos antes de tocar la base de datos
+        for (ItemCarrito item : Carrito.listaCarrito()) {
+            if (item.getProducto().getStock() < item.getCantidad()) {
+                mostrarAlerta(
+                    Alert.AlertType.WARNING,
+                    "Stock insuficiente",
+                    "No hay suficientes unidades de: " + item.getProducto().getNombre()
+                );
+                return false;
+            }
         }
 
-        try {
+        // 3. Registrar información de la venta y guardar en BD
+        productos = new ArrayList<>();
+        for (ItemCarrito item : Carrito.listaCarrito()) {
+            productos.add(new ItemCarrito(item.getProducto(), item.getCantidad()));
+        }
 
-            // Crear copia de los productos
-            productos = new ArrayList<>();
+        numeroVenta = contadorVentas++;
+        fecha = LocalDateTime.now();
+        total = calcularTotal();
 
-            for (ItemCarrito item : Carrito.listaCarrito()) {
-                productos.add(
-                    new ItemCarrito(
-                        item.getProducto(),
-                        item.getCantidad()
-                    )
-                );
-            }
-
-            // Registrar información de la venta
-            numeroVenta = contadorVentas++;
-            fecha = LocalDateTime.now();
-            total = calcularTotal();
-
-            // Generar factura
-            File factura = GeneradorFactura.generarTicketPDF(this);
-
-            // Abrir PDF
-            if (Desktop.isDesktopSupported()) {
-                Desktop.getDesktop().open(factura);
-            }
-
-            // Vaciar carrito
-            Carrito.vaciarCarrito();
-
-            mostrarAlerta(
-                Alert.AlertType.INFORMATION,
-                "Pedido realizado",
-                "Tu factura se generó correctamente"
-            );
-
-            return true;
-
-        } catch (Exception e) {
-
+        if (!vao.Rventa(this)) {
             mostrarAlerta(
                 Alert.AlertType.ERROR,
-                "Error al realizar pedido",
-                e.getMessage()
+                "Error de registro",
+                "No se pudo guardar la venta en la base de datos."
             );
-
-            e.printStackTrace();
             return false;
         }
+
+        // 4. Descontar inventario en memoria y SQLite
+        for (ItemCarrito item : productos) {
+            int nuevoStock = item.getProducto().getStock() - item.getCantidad();
+            item.getProducto().setStock(nuevoStock);
+            dao.editproducto(item.getProducto());
+        }
+
+        // 5. Generar y abrir factura PDF
+        File factura = GeneradorFactura.generarTicketPDF(this);
+        if (factura != null && Desktop.isDesktopSupported()) {
+            Desktop.getDesktop().open(factura);
+        }
+
+        // 6. Vaciar carrito y confirmar
+        Carrito.vaciarCarrito();
+
+        mostrarAlerta(
+            Alert.AlertType.INFORMATION,
+            "Pedido realizado",
+            "Tu factura se generó correctamente"
+        );
+
+        return true;
+
+    } catch (Exception e) {
+        mostrarAlerta(
+            Alert.AlertType.ERROR,
+            "Error al realizar pedido",
+            e.getMessage()
+        );
+        e.printStackTrace();
+        return false;
     }
+}
 
     private double calcularTotal() {
 

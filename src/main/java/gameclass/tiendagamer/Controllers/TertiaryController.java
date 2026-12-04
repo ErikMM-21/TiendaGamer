@@ -117,8 +117,19 @@ public class TertiaryController {
 
             // Guardar en SQLite
             if(selecproducto!=null){
-            
-            dao.editproducto(selecproducto);
+                selecproducto.setNombre(nombre);
+                selecproducto.setTipo(tipo);
+                selecproducto.setPlataforma(plataforma);
+                selecproducto.setPrecio(precio);
+                selecproducto.setGarantia(garantia);
+                selecproducto.setStock(stock);
+                if(rutaImagen!="")selecproducto.setRuta_imagen(rutaImagen);
+                selecproducto.setTags(tags);
+            if(dao.editproducto(selecproducto)){
+            mostrarMensaje("Producto se edito correctamente",
+                        "El producto se guardó correctamente.",
+                        Alert.AlertType.INFORMATION);
+            limpiarCampos();}else{System.out.print("Error al agregar");}
             }else{
             boolean resultado = dao.nuevoproducto(p);
             if (resultado) {

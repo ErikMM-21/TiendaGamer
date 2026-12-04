@@ -1,6 +1,7 @@
 
 package gameclass.tiendagamer.Controllers;
 
+import gameclass.tiendagamer.ConsultaDB.Productodb;
 import gameclass.tiendagamer.Modelo.ItemCarrito;
 import gameclass.tiendagamer.Util.Carrito;
 import java.io.IOException;
@@ -27,6 +28,8 @@ public class CarritoController implements Initializable {
     @FXML VBox itembox;
     @FXML Label lblTotal;
     @FXML Button btnvaciar,btnCerrar,btnpedido;
+    private Productodb dao=new Productodb();
+    private CatalogoController cl=new CatalogoController();
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -37,8 +40,10 @@ public class CarritoController implements Initializable {
         actualizarVista();
         });
         btnCerrar.setOnAction(evento->{
+            //cl.actualizarlista(dao.allprod());
             Stage ventana = (Stage) btnCerrar.getScene().getWindow();
             ventana.close();
+            
         });
         
         btnpedido.setOnAction(evento -> {

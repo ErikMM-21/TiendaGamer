@@ -26,6 +26,7 @@ public class App extends Application {
         getClass().getResourceAsStream("/gameclass/tiendagamer/img/Grimgar.png")
         ));
         stage.getIcons().add(icono);
+        stage.setMaximized(true);
         stage.show();
     }
 
