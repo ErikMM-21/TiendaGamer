@@ -16,6 +16,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import gameclass.tiendagamer.Modelo.Venta;
 
 /**
  * FXML Controller class
@@ -40,7 +41,19 @@ public class CarritoController implements Initializable {
             ventana.close();
         });
         
+        btnpedido.setOnAction(evento -> {
+
+        Venta venta = new Venta();
+
+        if (venta.hacerPedido()) {
+          actualizarVista();
+         }
+
+        });
+        
     }
+    
+  
     
     public void actualizarVista(){
     itembox.getChildren().clear();
